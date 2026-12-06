@@ -65,6 +65,10 @@ Interaktiv shell ichida tekshirish:
 
 Kutilgan natijalar: hostname mini-box; cgroup yo‘li 0::/; xotira 67108864; jarayonlar limiti 16; tarmoq ro‘yxatida lo; NoNewPrivs: 1.
 
+## O‘rganish rejasi
+
+Bosqichlar va yakuniy mezonlar: [ROADMAP.md](ROADMAP.md).
+
 ## Komponentlar
 
 - hello.c, utsbox.c, pidbox.c — alohida mexanizmlarni o‘rganuvchi dastlabki mashqlar.

@@ -9,7 +9,7 @@ uname -a
 id
 ~~~
 
-Sinov muhiti WSL2 Ubuntu, x86_64 va oddiy foydalanuvchi (uid=1000) bo‘ldi. Loyiha /mnt/c o‘rniga Linux filesystem’dagi ~/mini-container ichida yuritildi.
+Sinov muhiti WSL2 Ubuntu, x86_64 va oddiy foydalanuvchi (non-root user) bo‘ldi. Loyiha Windows-mounted drive o‘rniga Linux filesystem’dagi ~/mini-container ichida yuritildi.
 
 ## 2. Namespace’larni shell’dan ko‘rish
 
@@ -29,7 +29,7 @@ unshare --user --map-root-user --uts sh -c 'hostname mini-box; hostname'
 hostname
 ~~~
 
-Ichkarida mini-box, hostda esa Rocky qoldi.
+Ichkarida mini-box, hostda esa hostning dastlabki nomi qoldi.
 
 ## 3. Root filesystem va chroot
 

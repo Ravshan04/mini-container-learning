@@ -110,6 +110,10 @@ prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
 
 chaqirildi. /proc/1/statusdan NoNewPrivs: 1 tasdiqlandi. Bu yangi privilege’larni exec orqali olishni cheklaydi; capability set’larini o‘zi bo‘shatmaydi.
 
+## Source code bo‘yicha keyingi o‘qish
+
+Har bir C fayli nimani bajarayotgani va kod oqimi CODE_WALKTHROUGH.md’da tushuntirilgan. To‘liq source fayllar repoda alohida saqlanadi.
+
 ## Keyingi bosqichlar
 
 - Capability’larni bounding, permitted, effective, inheritable set’laridan olib tashlash.

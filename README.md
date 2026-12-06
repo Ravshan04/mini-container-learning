@@ -69,6 +69,10 @@ Kutilgan natijalar: hostname mini-box; cgroup yo‘li 0::/; xotira 67108864; jar
 
 Bosqichlar va yakuniy mezonlar: [ROADMAP.md](ROADMAP.md).
 
+## Kod bo‘yicha qo‘llanma
+
+Bosqichma-bosqich izoh va manba kodlarga havolalar: [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md).
+
 ## Komponentlar
 
 - hello.c, utsbox.c, pidbox.c — alohida mexanizmlarni o‘rganuvchi dastlabki mashqlar.

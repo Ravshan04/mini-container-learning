@@ -84,4 +84,4 @@ Bosqichma-bosqich izoh va manba kodlarga havolalar: [docs/CODE_WALKTHROUGH.md](d
 
 ## Chegaralar va keyingi ishlar
 
-Hozir konteynerda veth, bridge, NAT, image/layer formati, seccomp profili, signal forwarding va to‘liq capability drop yo‘q. no_new_privs va namespace’lar yakka holda xavfsizlik kafolati bermaydi. Faqat o‘zingiz yaratgan, zararsiz o‘quv buyruqlarida sinang.
+Hozir konteynerda PID 1’ga SIGINT/SIGTERM forwarding bor. veth, bridge, NAT, image/layer formati, seccomp profili, to‘liq capability drop, orphan child reaping va xato holatlaridagi to‘liq cleanup hali yo‘q. no_new_privs va namespace’lar yakka holda xavfsizlik kafolati bermaydi. Faqat o‘zingiz yaratgan, zararsiz o‘quv buyruqlarida sinang.

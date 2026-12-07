@@ -188,6 +188,15 @@ Quyidagilar hozir source’da yo‘q; ular ROADMAP.md’da keyingi bosqich sifat
 
 - capability set’larini kamaytirish;
 - seccomp syscall filter;
-- SIGTERM/SIGINT forwarding va PID 1 child reaping;
+- PID 1 child reaping va to‘liq cleanup;
 - veth, bridge, NAT va port forwarding;
 - image/layer unpack va OverlayFS.
+## 10. Signal forwarding va child status
+
+minibox.c global container_child_pid qiymatida namespace ichidagi child’ning PID’ini saqlaydi. sigaction() bilan o‘rnatilgan handler SIGINT yoki SIGTERM kelganda kill(child, signal_number) chaqiradi. Signal handler ichida ishlatiladigan kill() async-signal-safe.
+
+Ota jarayon waitpid()ni EINTR bo‘lsa qayta chaqiradi. WIFEXITED(status) holatida WEXITSTATUS(status) to‘g‘ridan-to‘g‘ri qaytariladi; WIFSIGNALED(status) holatida 128 + WTERMSIG(status) qaytariladi. Shunday qilib oddiy exit code’ga sun’iy 128 qo‘shilmaydi.
+
+Sinovda PID 1 sifatida BusyBox shell ishga tushirilib, trap "exit 0" TERM orqali SIGTERM qabul qilindi. Ikkinchi terminaldan host ko‘rinishidagi minibox PID’iga kill -TERM yuborilgach, shell va launcher 0 exit code bilan tugadi. Oddiy sleep PID 1 bo‘lib turganida signal standart amal bilan qabul qilinmagani ham ko‘rildi; PID 1 uchun signalni tutadigan handler zarur.
+
+Bu hali to‘liq init emas: orphan jarayonlarni reap qilish, stop timeout va resurslarni barcha xato yo‘llarida tozalash keyingi ishlar.

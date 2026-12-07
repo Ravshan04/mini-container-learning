@@ -122,3 +122,24 @@ Har bir C fayli nimani bajarayotgani va kod oqimi CODE_WALKTHROUGH.md’da tushu
 - Tarmoq: veth/bridge/NAT yoki rootless user-mode network.
 - OCI image/layer unpack va OverlayFS.
 - CLI argument parsing, error cleanup va regressiya sinovlari.
+## 9. Signal uzatish va exit code
+
+minibox.c ota jarayoni SIGINT va SIGTERM uchun sigaction() handler o‘rnatadi. Handler signalni PID namespace ichidagi bola jarayoniga kill() bilan uzatadi. Ota waitpid() bilan bolani kutadi; EINTR bo‘lsa kutishni qayta boshlaydi. Bola odatiy exit code bilan tugasa shu kodni, signal bilan tugasa 128 + signal raqamini qaytaradi.
+
+Sinovda ikki terminal ishlatildi. Birinchi terminalda PID 1 signalni tutadigan BusyBox shell ishga tushirildi:
+
+~~~bash
+systemd-run --user --scope --expand-environment=no --property=Delegate=yes -- \
+  unshare --user --map-root-user ./cgsetup \
+  /bin/busybox sh -c 'trap "exit 0" TERM; while :; do sleep 1; done'
+~~~
+
+Ikkinchi terminalda pgrep -a minibox orqali jarayon topilib, uning PID’iga SIGTERM yuborildi:
+
+~~~bash
+kill -TERM <minibox-pid>
+~~~
+
+Shell trap orqali 0 exit code bilan chiqdi; systemd-run ham 0 qaytargani tekshirildi. Dastlab to‘g‘ridan-to‘g‘ri /bin/busybox sleep 300 bilan qilingan urinishda PID 1 signalni standart usulda qabul qilmadi. Bu PID 1 uchun signal handler yoki signalni tutadigan init/shell kerakligini ko‘rsatdi.
+
+Bu hozircha SIGINT/SIGTERM forwarding va asosiy child’ni kutishni ko‘rsatadi. Orphan jarayonlarni reap qilish, timeout, majburiy kill va xato holatlaridagi to‘liq cleanup hali qilinmagan.

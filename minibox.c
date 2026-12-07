@@ -8,6 +8,17 @@
 #include <unistd.h>
 #include <linux/prctl.h>
 #include <sys/prctl.h>
+#include <errno.h>
+#include <signal.h>
+
+static volatile sig_atomic_t container_child_pid = -1;
+
+static void forward_signal(int signal_number){
+	sig_atomic_t child = container_child_pid;
+	if(child > 0){
+		(void)kill((pid_t)child, signal_number);
+	}
+}
 
 int main(int argc, char **argv)
 {
@@ -68,14 +79,38 @@ int main(int argc, char **argv)
         _exit(EXIT_FAILURE);
     }
 
+    container_child_pid = (sig_atomic_t)child;
+
+    struct sigaction action = {0};
+    action.sa_handler = forward_signal;
+    sigemptyset(&action.sa_mask);
+
+    if (sigaction(SIGINT, &action, NULL) == -1 ||
+        sigaction(SIGTERM, &action, NULL) == -1) {
+        perror("sigaction");
+        (void)kill(child, SIGKILL);
+        (void)waitpid(child, NULL, 0);
+        return EXIT_FAILURE;
+    }
+
     int status;
-    if (waitpid(child, &status, 0) == -1) {
+    pid_t waited;
+
+    do{
+	waited = waitpid(child, &status, 0);
+      }while (waited == -1 && errno == EINTR);
+
+    if (waited == -1) {
         perror("waitpid");
         return EXIT_FAILURE;
     }
 
     if (WIFEXITED(status)) {
         return WEXITSTATUS(status);
+    }
+
+    if(WIFSIGNALED(status)){
+        return 128 + WTERMSIG(status);
     }
 
     return EXIT_FAILURE;

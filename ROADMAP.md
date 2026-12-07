@@ -26,15 +26,21 @@ Yakun: namespace’lar ko‘rinishni izolyatsiya qiladi; cgroup’lar resurslarn
 
 Yakun: BusyBox buyrug‘i alohida filesystem, process, network ko‘rinishi va cgroup resurs limitlari bilan ishlaydi.
 
-## 2-bosqich — Jarayon hayot sikli · Keyingi tavsiya
+## 2-bosqich — Jarayon hayot sikli · Davom etmoqda
 
-O‘rganish:
+Bajarildi:
+
+- minibox SIGINT va SIGTERM’ni PID namespace ichidagi asosiy child’ga uzatadi.
+- waitpid() EINTR’da qayta urinadi.
+- Child’ning odatiy exit code’i va signal bilan tugash holati launcher’dan qaytariladi.
+- Ikki terminaldan SIGTERM yuborib, PID 1 shell’ining trap bilan chiqishi amalda tekshirildi.
+- PID 1 bo‘lgan sleep signalni o‘zi tutmasa tugamasligi kuzatildi.
+
+Qolgan ishlar:
 
 - PID 1 vazifalari: orphan child’larni reap qilish.
-- SIGTERM/SIGINT’ni container process’iga uzatish.
 - Stop timeout va majburiy kill.
 - Xato holatlarida cgroup, mount va child process’larni tozalash.
-- Child chiqish kodini launcher’dan qaytarish.
 
 Tayyor deb hisoblash mezonlari:
 
